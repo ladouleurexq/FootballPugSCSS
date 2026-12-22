@@ -28,3 +28,19 @@ mixin feature(item, reverse)
         each paragraph in item.paragraphs.slice(1)
           p.feature__text= paragraph
     img.feature__image(src=item.image, alt=item.alt, loading='lazy')
+
+mixin ronaldoSection(section, reverse)
+  section.bio-section(class=reverse ? 'bio-section--reverse' : '')
+    img.bio-section__image(src=section.image, alt='Криштиану Роналду: ' + section.title, loading='lazy')
+    div.bio-section__body
+      h2.bio-section__title= section.title
+      each paragraph in section.paragraphs
+        p.bio-section__text= paragraph
+
+mixin createGalery(item)
+  if item.href
+    a.gallery__item(class='gallery__item--' + item.area, href=item.href, aria-label='Открыть страницу Криштиану Роналду')
+      img.gallery__image(src=item.image, alt=item.alt)
+  else
+    div.gallery__item(class='gallery__item--' + item.area)
+      img.gallery__image(src=item.image, alt=item.alt)

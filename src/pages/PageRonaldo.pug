@@ -5,4 +5,7 @@ block append variables
   - activePage = 'ronaldo'
 
 block content
-  h1.page__title Криштиану Роналду
+  article.bio-page#ronaldo-page
+    h1.bio-page__title Криштиану Роналду
+    each section, index in ronaldoSections
+      +ronaldoSection(section, index % 2 === 1)

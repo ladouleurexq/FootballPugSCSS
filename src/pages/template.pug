@@ -1,4 +1,5 @@
 include ../components/data.pug
+include ../components/ronaldo-data.pug
 include ../components/mixin.pug
 
 doctype html
@@ -9,7 +10,11 @@ html(lang='ru')
     title= pageTitle
   body.page
     header.site-header
-      a.site-header__brand(href='PageMain.html') Мир футбола
+      if activePage === 'home'
+        h1.site-header__title
+          a.site-header__brand(href='PageMain.html') Мир футбола
+      else
+        a.site-header__brand(href='PageMain.html') Мир футбола
       +navigation(navigation, activePage)
 
     main.page__content

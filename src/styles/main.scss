@@ -1,6 +1,7 @@
 @use 'variables' as vars;
 @use 'mixins' as mixins;
 @use 'home';
+@use 'ronaldo';
 
 body {
   margin: 0;
@@ -11,17 +12,6 @@ body {
   line-height: 1.5;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .site-header {
   @include mixins.content-container(vars.$content-width);
   box-sizing: border-box;
@@ -30,9 +20,14 @@ body {
   justify-content: space-between;
   gap: 1.5rem;
   padding: 10px 16px;
-  margin-block: 16px;
+  margin: 16px auto;
   border: 1px solid vars.$color-border;
   background: white;
+
+  &__title {
+    margin: 0;
+    font-size: 22px;
+  }
 
   &__brand {
     color: vars.$color-text;
@@ -60,9 +55,8 @@ body {
       background: vars.$color-accent;
     }
 
-    &:focus-visible {
+    &:focus {
       outline: 2px solid vars.$color-accent-dark;
-      outline-offset: 2px;
     }
   }
 }
@@ -74,14 +68,14 @@ body {
   }
 
   &__title {
-    margin-block: 1rem;
+    margin: 1rem 0;
   }
 }
 
 .site-footer {
   @include mixins.content-container(vars.$content-width);
-  padding-block: 16px;
-  margin-block: 16px;
+  padding: 16px 0;
+  margin: 16px auto;
   border-top: 1px solid vars.$color-border;
   text-align: center;
 

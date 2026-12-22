@@ -1,0 +1,19 @@
+include ../components/data.pug
+include ../components/mixin.pug
+
+doctype html
+html(lang='ru')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title= pageTitle
+  body.page
+    header.site-header
+      a.site-header__brand(href='PageMain.html') Мир футбола
+      +navigation(navigation, activePage)
+
+    main.page__content
+      block content
+
+    footer.site-footer
+      p.site-footer__text Мир футбола

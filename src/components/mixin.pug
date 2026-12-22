@@ -1,0 +1,8 @@
+mixin navigation(items, active)
+  nav.site-nav(aria-label='Основная навигация')
+    each item in items
+      a.site-nav__link(
+        href=item.href,
+        class=item.id === active ? 'site-nav__link--active' : '',
+        aria-current=item.id === active ? 'page' : undefined
+      )= item.label

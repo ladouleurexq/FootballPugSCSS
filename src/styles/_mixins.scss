@@ -1,0 +1,4 @@
+@mixin content-container($width) {
+  width: min(90%, $width);
+  margin-inline: auto;
+}

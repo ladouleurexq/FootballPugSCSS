@@ -1,54 +1,75 @@
-@use 'variables' as *;
-@use 'mixins' as *;
-
-* {
-  box-sizing: border-box;
-}
+@use 'variables' as vars;
+@use 'mixins' as mixins;
+@use 'home';
 
 body {
   margin: 0;
-  color: $color-text;
-  background: $color-surface;
+  color: vars.$color-text;
+  background: vars.$color-surface;
   font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .site-header {
-  @include content-container($content-width);
+  @include mixins.content-container(vars.$content-width);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-block: 1rem;
+  padding: 10px 16px;
+  margin-block: 16px;
+  border: 1px solid vars.$color-border;
+  background: white;
 
   &__brand {
-    color: $color-text;
+    color: vars.$color-text;
     font-weight: 700;
+    font-size: 22px;
     text-decoration: none;
   }
 }
 
 .site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 6px;
 
   &__link {
     display: inline-block;
-    padding: 0.6rem 0.8rem;
-    color: $color-accent;
+    padding: 10px;
+    color: vars.$color-accent;
     text-decoration: none;
+    text-align: center;
 
     &:hover,
     &--active {
       color: white;
-      background: $color-accent;
+      background: vars.$color-accent;
+    }
+
+    &:focus-visible {
+      outline: 2px solid vars.$color-accent-dark;
+      outline-offset: 2px;
     }
   }
 }
 
 .page {
   &__content {
-    @include content-container($content-width);
+    @include mixins.content-container(vars.$content-width);
     min-height: 60vh;
   }
 
@@ -58,17 +79,24 @@ body {
 }
 
 .site-footer {
-  @include content-container($content-width);
-  padding-block: 1rem;
+  @include mixins.content-container(vars.$content-width);
+  padding-block: 16px;
+  margin-block: 16px;
+  border-top: 1px solid vars.$color-border;
+  text-align: center;
 
   &__text {
     margin: 0;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .site-header {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

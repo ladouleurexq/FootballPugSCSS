@@ -6,3 +6,25 @@ mixin navigation(items, active)
         class=item.id === active ? 'site-nav__link--active' : '',
         aria-current=item.id === active ? 'page' : undefined
       )= item.label
+
+mixin playerCard(player, reverse)
+  article.player-card(class=reverse ? 'player-card--reverse' : '')
+    div.player-card__body
+      h2.player-card__title= player.name
+      p.player-card__country= player.country
+      p.player-card__description= player.description
+      a.player-card__link(href=player.href) Подробнее »
+    img.player-card__image(src=player.image, alt=player.name, loading='lazy')
+
+mixin feature(item, reverse)
+  article.feature(id=item.id, class=reverse ? 'feature--reverse' : '')
+    div.feature__body
+      h2.feature__title= item.title
+      p.feature__text= item.paragraphs[0]
+      details.feature__details(open)
+        summary.feature__more
+          span.feature__more-open Свернуть подробности
+          span.feature__more-closed Подробнее »
+        each paragraph in item.paragraphs.slice(1)
+          p.feature__text= paragraph
+    img.feature__image(src=item.image, alt=item.alt, loading='lazy')

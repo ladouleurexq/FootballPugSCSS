@@ -1,4 +1,23 @@
 extends template.pug
 
 block content
-  h1.page__title Мир футбола
+  h1.visually-hidden Мир футбола
+
+  section.gallery(aria-label='Футбольная галерея')
+    each item in gallery
+      if item.href
+        a.gallery__item(class='gallery__item--' + item.area, href=item.href, aria-label='Открыть страницу Криштиану Роналду')
+          img.gallery__image(src=item.image, alt=item.alt)
+      else
+        div.gallery__item(class='gallery__item--' + item.area)
+          img.gallery__image(src=item.image, alt=item.alt)
+
+  div.home-layout
+    aside.home-layout__sidebar(aria-label='Футболисты')
+      div.player-list
+        each player, index in playerCards
+          +playerCard(player, index % 2 === 1)
+
+    div.home-layout__articles
+      each item, index in features
+        +feature(item, index === 1)

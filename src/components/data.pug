@@ -5,5 +5,46 @@ block variables
     const navigation = [
       { id: 'home', label: 'О футболе', href: 'PageMain.html' },
       { id: 'players', label: 'Топ футболистов', href: 'PagewithTable.html' },
-      { id: 'ronaldo', label: 'Криштиану Роналду', href: 'PageRonaldo.html' }
+      { id: 'champions', label: 'Лига чемпионов', href: 'PageMain.html#champions-league' },
+      { id: 'world-cup', label: 'Чемпионат мира', href: 'PageMain.html#world-cup' }
+    ]
+  -
+    const gallery = [
+      { area: 'lead', image: require('../../images/bannerlight_blue.jpg'), alt: 'Футбольный мяч на поле под прожекторами', href: 'PageRonaldo.html' },
+      { area: 'top', image: require('../../images/banner_pink.jpg'), alt: 'Футболист наносит удар по мячу' },
+      { area: 'middle', image: require('../../images/banner_grey.jpg'), alt: 'Эмблема Реал Мадрида на футболке' },
+      { area: 'bottom-left', image: require('../../images/banner_yellow.jpg'), alt: 'Футболисты сидят рядом на ограде' },
+      { area: 'bottom-right', image: require('../../images/banner_blue.jpg'), alt: 'Игрок ведёт футбольный мяч' }
+    ]
+  -
+    const playerCards = [
+      { name: 'Криштиану Роналду', country: 'Португалия', description: 'Форвард сборной Португалии.', image: require('../../images/ronaldomain.jpg'), href: 'PageRonaldo.html' },
+      { name: 'Ромелу Лукаку', country: 'Бельгия', description: 'Нападающий сборной Бельгии.', image: require('../../images/lukaku.jpg'), href: 'PagewithTable.html' },
+      { name: 'Лионель Месси', country: 'Аргентина', description: 'Футболист сборной Аргентины.', image: require('../../images/messi.jpg'), href: 'PagewithTable.html' },
+      { name: 'Джуд Беллингем', country: 'Англия', description: 'Полузащитник сборной Англии.', image: require('../../images/belingham.jpg'), href: 'PagewithTable.html' }
+    ]
+  -
+    const features = [
+      {
+        id: 'world-cup',
+        title: 'Кубок чемпионата мира',
+        image: require('../../images/ChWorld.jpg'),
+        alt: 'Кубок чемпионата мира FIFA',
+        paragraphs: [
+          'Кубок чемпионата мира FIFA — главный трофей мирового футбола, который получает сборная, победившая на чемпионате мира. Современный кубок используется с 1974 года и изготовлен из золота.',
+          'В истории турнира особое место занимают легендарные футболисты. Диего Марадона прославился благодаря выдающейся технике и дриблингу. Главным достижением его карьеры стала победа на чемпионате мира 1986 года.',
+          'Зинедин Зидан выступал за «Ювентус», «Реал Мадрид» и сборную Франции. Он стал чемпионом мира в 1998 году и чемпионом Европы в 2000 году. Бразилец Роналдо Назарио дважды становился чемпионом мира.'
+        ]
+      },
+      {
+        id: 'champions-league',
+        title: 'Лига чемпионов',
+        image: require('../../images/LC.jpg'),
+        alt: 'Кубок Лиги чемпионов УЕФА',
+        paragraphs: [
+          'Кубок Лиги чемпионов УЕФА — трофей, который вручается победителю главного европейского клубного турнира. За него соревнуются сильнейшие футбольные клубы Европы.',
+          'История европейского клубного футбола связана с известными игроками. Зинедин Зидан выступал за «Ювентус» и «Реал Мадрид». Роналдо Назарио играл за «Барселону», «Интер», «Реал Мадрид» и «Милан».',
+          'Наряду с командными трофеями в футболе существуют индивидуальные награды. Золотой мяч — ежегодная награда одному из лучших футболистов мира. Она была учреждена французским журналом France Football в 1956 году.'
+        ]
+      }
     ]

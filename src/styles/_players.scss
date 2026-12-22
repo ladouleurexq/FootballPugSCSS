@@ -1,0 +1,203 @@
+@use 'variables' as vars;
+
+%control-button {
+  padding: 8px 14px;
+  border: 1px solid vars.$color-accent-dark;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.table-page {
+  &__title {
+    margin: 24px 0;
+    text-align: center;
+  }
+
+  &__controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  &__table-wrap {
+    margin: 24px 0 0;
+    overflow: auto;
+    border: 1px solid vars.$color-border;
+    background: white;
+  }
+}
+
+.data-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid vars.$color-border;
+  background: white;
+
+  &__title {
+    color: vars.$color-accent-dark;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__form {
+    display: grid;
+    gap: 14px;
+    padding: 16px 0 0;
+  }
+
+  &__group {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 12px 12px;
+    border: 1px solid vars.$color-border;
+  }
+
+  &__legend {
+    padding: 0 4px;
+    font-weight: 700;
+  }
+
+  &__choice {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__button {
+    @extend %control-button;
+    color: white;
+    background: vars.$color-accent;
+
+    &:hover {
+      background: vars.$color-accent-dark;
+    }
+  }
+
+  &__placeholder {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed vars.$color-border;
+    text-align: center;
+  }
+}
+
+.form-field {
+  display: grid;
+  gap: 4px;
+
+  &__label {
+    font-weight: 700;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #9aaab8;
+    border-radius: 4px;
+    font: inherit;
+  }
+}
+
+.form-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &__label {
+    width: 100%;
+    font-weight: 700;
+  }
+
+  &__field {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #9aaab8;
+    border-radius: 4px;
+    font: inherit;
+  }
+}
+
+.sort-level {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+
+  &__field {
+    display: grid;
+    flex: 1 1 170px;
+    gap: 4px;
+  }
+
+  &__label {
+    font-weight: 700;
+  }
+
+  &__select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #9aaab8;
+    border-radius: 4px;
+    font: inherit;
+  }
+
+  &__direction {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    white-space: nowrap;
+  }
+}
+
+.players-table {
+  width: 100%;
+  min-width: 850px;
+
+  &__caption {
+    padding: 10px;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  th,
+  td {
+    padding: 9px 10px;
+    border: 1px solid vars.$color-border;
+    text-align: left;
+  }
+
+  th {
+    color: white;
+    background: vars.$color-accent-dark;
+  }
+
+  &__row:nth-child(even) {
+    background: vars.$color-surface;
+  }
+
+  &__row:hover {
+    background: #e1efff;
+  }
+}
+
+@media (max-width: 1050px) {
+  .table-page__controls {
+    grid-template-columns: 1fr;
+  }
+}

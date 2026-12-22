@@ -5,4 +5,110 @@ block append variables
   - activePage = 'players'
 
 block content
-  h1.page__title Топ футболистов
+  section.table-page#page-table
+    h1.table-page__title Топ футболистов
+
+    div.table-page__controls
+      details.data-panel(open)
+        summary.data-panel__title График
+        div.data-panel__form
+          fieldset.data-panel__group
+            legend.data-panel__legend Значение по оси OX
+            label.data-panel__choice
+              input(type='checkbox', name='chart-group', value='country')
+              | Страна
+            label.data-panel__choice
+              input(type='checkbox', name='chart-group', value='position')
+              | Позиция
+            label.data-panel__choice
+              input(type='checkbox', name='chart-group', value='club')
+              | Клуб
+          fieldset.data-panel__group
+            legend.data-panel__legend Значение по оси OY
+            label.data-panel__choice
+              input(type='checkbox', name='chart-metric', value='min')
+              | Минимум голов
+            label.data-panel__choice
+              input(type='checkbox', name='chart-metric', value='max')
+              | Максимум голов
+            label.data-panel__choice
+              input(type='checkbox', name='chart-metric', value='avg')
+              | Среднее голов
+          button.data-panel__button(type='button') Построить
+          p.data-panel__placeholder Здесь будет график
+
+      details.data-panel(open)
+        summary.data-panel__title Фильтр
+        div.data-panel__form
+          label.form-field
+            span.form-field__label Футболист
+            input.form-field__input(type='search', name='name')
+          label.form-field
+            span.form-field__label Страна
+            input.form-field__input(type='search', name='country')
+          label.form-field
+            span.form-field__label Позиция
+            input.form-field__input(type='search', name='position')
+          label.form-field
+            span.form-field__label Клуб
+            input.form-field__input(type='search', name='club')
+          div.form-range
+            span.form-range__label Рейтинг FIFA
+            label.form-range__field
+              span От
+              input.form-range__input(type='number', name='ratingFrom', min='0', max='100')
+            label.form-range__field
+              span До
+              input.form-range__input(type='number', name='ratingTo', min='0', max='100')
+          div.form-range
+            span.form-range__label Количество голов
+            label.form-range__field
+              span От
+              input.form-range__input(type='number', name='goalsFrom', min='0', max='1000')
+            label.form-range__field
+              span До
+              input.form-range__input(type='number', name='goalsTo', min='0', max='1000')
+          button.data-panel__button(type='button') Найти
+
+      details.data-panel(open)
+        summary.data-panel__title Сортировка
+        div.data-panel__form
+          each level in [1, 2, 3]
+            div.sort-level
+              label.sort-level__field
+                span.sort-level__label= level + '-й уровень'
+                select.sort-level__select(name='sort' + level)
+                  option(value='') Нет
+                  option(value='name') Футболист
+                  option(value='country') Страна
+                  option(value='position') Позиция
+                  option(value='club') Клуб
+                  option(value='rating') Рейтинг FIFA
+                  option(value='goals') Количество голов
+              label.sort-level__direction
+                input(type='checkbox', name='desc' + level)
+                | По убыванию
+          button.data-panel__button(type='button') Сортировать
+
+    div.table-page__table-wrap
+      table.players-table
+        caption.players-table__caption Список футболистов
+        thead
+          tr
+            th(scope='col') №
+            th(scope='col') Футболист
+            th(scope='col') Страна
+            th(scope='col') Позиция
+            th(scope='col') Клуб
+            th(scope='col') Рейтинг FIFA
+            th(scope='col') Голы
+        tbody
+          each player, index in players
+            tr.players-table__row
+              td= index + 1
+              td= player.name
+              td= player.country
+              td= player.position
+              td= player.club
+              td= player.rating
+              td= player.goals
